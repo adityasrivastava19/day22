@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JWT Authentication</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Sign In Page -->
+    <div id="signin-page" class="page active">
+        <div class="container">
+            <div class="auth-card">
+                <div class="card-header">
+                    <h1>Create Account</h1>
+                    <p>Join us today and get started</p>
+                </div>
+                <form id="signin-form">
+                    <div class="input-group">
+                        <label for="signin-username">Username</label>
+                        <input type="text" id="signin-username" placeholder="Enter your username" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="signin-password">Password</label>
+                        <input type="password" id="signin-password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Sign Up</button>
+                    <div class="form-footer">
+                        <p>Already have an account? <a href="#" onclick="showLogin()">Log in</a></p>
+                    </div>
+                </form>
+                <div id="signin-message" class="message"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login-page" class="page">
+        <div class="container">
+            <div class="auth-card">
+                <div class="card-header">
+                    <h1>Welcome Back</h1>
+                    <p>Log in to your account</p>
+                </div>
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="login-username">Username</label>
+                        <input type="text" id="login-username" placeholder="Enter your username" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Log In</button>
+                    <div class="form-footer">
+                        <p>Don't have an account? <a href="#" onclick="showSignin()">Sign up</a></p>
+                    </div>
+                </form>
+                <div id="login-message" class="message"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard-page" class="page">
+        <div class="dashboard-container">
+            <nav class="navbar">
+                <div class="nav-content">
+                    <h2>Dashboard</h2>
+                    <button onclick="logout()" class="btn btn-logout">Logout</button>
+                </div>
+            </nav>
+            <div class="dashboard-content">
+                <div class="welcome-card">
+                    <div class="avatar">
+                        <span id="user-initial">U</span>
+                    </div>
+                    <h1>Welcome, <span id="username-display">User</span>!</h1>
+                    <p class="subtitle">You are successfully authenticated</p>
+                    <div class="info-grid">
+                        <div class="info-card">
+                            <div class="info-icon">🔐</div>
+                            <h3>Authenticated</h3>
+                            <p>Your session is active and secured with JWT</p>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">👤</div>
+                            <h3>Profile</h3>
+                            <p>Username: <strong id="username-info">-</strong></p>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">🎯</div>
+                            <h3>Status</h3>
+                            <p>Active user with valid token</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
